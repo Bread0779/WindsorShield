@@ -5,26 +5,28 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
     <style>
         body { font-family: monospace; background: #0d0d0d; color: white; padding: 20px; display: flex; justify-content: center; }
-        .container { background: #1a1a1a; border: 2px solid #00f3ff; padding: 20px; border-radius: 15px; width: 100%; max-width: 400px; box-shadow: 0 0 15px rgba(0,243,255,0.2); }
-        h2 { text-align: center; color: #00f3ff; text-shadow: 0 0 8px #00f3ff; margin-bottom: 5px; }
-        .sub { text-align: center; font-size: 10px; color: #666; margin-bottom: 20px; }
-        label { font-size: 12px; color: #aaa; margin-top: 10px; display: block; }
-        input, select { width: 100%; padding: 12px; margin: 5px 0; background: #262626; border: 1px solid #444; color: white; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
-        .section-title { font-size: 12px; font-weight: bold; margin-top: 15px; padding-bottom: 5px; border-bottom: 1px solid #333; }
-        .btn-add { background: #00f3ff; color: black; border: none; padding: 12px; width: 100%; border-radius: 8px; font-weight: bold; margin-top: 5px; cursor: pointer; }
-        .item { display: flex; justify-content: space-between; align-items: center; background: #333; padding: 8px 12px; border-radius: 8px; margin-bottom: 5px; font-size: 13px; }
-        .del { color: #ff3131; cursor: pointer; font-weight: bold; }
-        .res { margin-top: 20px; padding: 15px; border: 2px dashed #39ff14; text-align: center; }
-        #score { font-size: 45px; font-weight: bold; color: #39ff14; margin: 5px 0; }
-        #status { font-size: 14px; font-weight: bold; letter-spacing: 2px; }
+        .container { background: #1a1a1a; border: 2px solid #00f3ff; padding: 20px; border-radius: 15px; width: 100%; max-width: 400px; box-shadow: 0 0 15px rgba(0,243,255,0.1); }
+        h2 { text-align: center; color: #00f3ff; text-shadow: 0 0 8px #00f3ff; margin-bottom: 5px; font-size: 20px; }
+        .sub { text-align: center; font-size: 9px; color: #555; margin-bottom: 20px; letter-spacing: 1px; }
+        label { font-size: 11px; color: #888; margin-top: 10px; display: block; }
+        input, select { width: 100%; padding: 12px; margin: 5px 0; background: #262626; border: 1px solid #333; color: white; border-radius: 8px; box-sizing: border-box; font-size: 15px; }
+        .section-title { font-size: 11px; font-weight: bold; margin-top: 15px; padding-bottom: 5px; border-bottom: 1px solid #222; color: #666; }
+        .btn-add { background: #00f3ff; color: black; border: none; padding: 12px; width: 100%; border-radius: 8px; font-weight: bold; margin-top: 5px; cursor: pointer; transition: 0.3s; }
+        .item { display: flex; justify-content: space-between; align-items: center; background: #222; padding: 8px 12px; border-radius: 8px; margin-bottom: 5px; font-size: 12px; color: #ccc; }
+        .del { color: #ff3131; cursor: pointer; font-weight: bold; padding: 0 5px; }
+        .res { margin-top: 20px; padding: 15px; border: 1px dashed #39ff14; text-align: center; border-radius: 10px; }
+        #score { font-size: 40px; font-weight: bold; color: #39ff14; margin: 5px 0; }
+        #status { font-size: 12px; font-weight: bold; letter-spacing: 3px; }
         .curr-box { display: flex; gap: 5px; margin-top: 5px; }
-        .guide-btn { width: 100%; background: transparent; border: 1px solid #00f3ff; color: #00f3ff; padding: 10px; border-radius: 8px; font-size: 12px; margin-bottom: 15px; cursor: pointer; }
+        .guide-btn { width: 100%; background: transparent; border: 1px solid #333; color: #00f3ff; padding: 8px; border-radius: 8px; font-size: 11px; margin-bottom: 15px; cursor: pointer; letter-spacing: 1px; }
         
-        /* Modal 修正版 */
-        #modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 999; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; }
-        .m-content { background: #111; border: 2px solid #00f3ff; padding: 20px; border-radius: 15px; width: 100%; max-width: 320px; position: relative; max-height: 80vh; overflow-y: auto; }
-        .m-close { color: #ff3131; position: absolute; top: 10px; right: 15px; font-weight: bold; font-size: 24px; cursor: pointer; }
-        .guide-item { margin-bottom: 12px; font-size: 13px; line-height: 1.5; }
+        #modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 999; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; backdrop-filter: blur(3px); }
+        .m-content { background: #111; border: 1px solid #00f3ff; padding: 20px; border-radius: 15px; width: 100%; max-width: 320px; position: relative; }
+        .m-close { color: #ff3131; position: absolute; top: 10px; right: 15px; font-size: 20px; cursor: pointer; }
+        .guide-item { margin-bottom: 10px; font-size: 12px; line-height: 1.5; color: #bbb; }
+        
+        /* 極小優雅版版權區 */
+        .footer { margin-top: 30px; text-align: center; font-size: 8px; color: #333; line-height: 1.6; letter-spacing: 0.8px; text-transform: uppercase; }
     </style>
 </head>
 <body>
@@ -32,13 +34,13 @@
 <div id="modal">
     <div class="m-content">
         <span class="m-close" onclick="closeM()">×</span>
-        <h3 style="color:#00f3ff; margin-top:0;">◈ 等級定義手冊</h3>
-        <div class="guide-item"><b>LV1 現金</b>：台幣或穩定幣現貨、美國短期公債（BIL、SHV）</div>
-        <div class="guide-item"><b>LV2 大盤</b>：分散式指數標的（0050、S&P500）、追蹤大盤指數基金</div>
-        <div class="guide-item"><b>LV3 龍頭</b>：大型權值個股（APPLE、NVIDIA、台積電）、高股息基金、科技基金</div>
-        <div class="guide-item"><b>LV4 波段</b>：中小型波動標的、中小型股基金、ARK系列（ARKK）、主動選股基金</div>
-        <div class="guide-item"><b>LV5 數位資產</b>：加密貨幣（BTC、ETH）、加密貨幣主題基金</div>
-        <hr style="border:0.5px solid #444; margin:15px 0;">
+        <h3 style="color:#00f3ff; margin-top:0; font-size:16px;">◈ 等級定義手冊</h3>
+        <div class="guide-item"><b>LV1 現金</b>：台幣或穩定幣現貨、美國短期公債 (BIL, SHV)</div>
+        <div class="guide-item"><b>LV2 大盤</b>：分散式指數標的 (0050, S&P500)、追蹤大盤指數基金</div>
+        <div class="guide-item"><b>LV3 龍頭</b>：大型權值個股 (AAPL, NVDA, TSMC)、高股息基金、科技基金</div>
+        <div class="guide-item"><b>LV4 波段</b>：中小型波動標的、中小型股基金、ARK系列、主動選股基金</div>
+        <div class="guide-item"><b>LV5 數位資產</b>：加密貨幣 (BTC, ETH)、加密貨幣主題基金</div>
+        <hr style="border:0; border-top:1px solid #222; margin:15px 0;">
         <div class="guide-item">🟢 結構穩健 (WRI < 3.2)</div>
         <div class="guide-item">🟡 積極擴張 (3.2 ≤ WRI < 3.8)</div>
         <div class="guide-item">🟠 高壓警戒 (3.8 ≤ WRI < 4.2)</div>
@@ -48,13 +50,13 @@
 
 <div class="container">
     <h2>WINDSOR SHIELD</h2>
-    <div class="sub">v2.8.1 STATUS DEF</div>
-    <button class="guide-btn" onclick="openM()">◈ 點擊查看等級定義手冊 ◈</button>
+    <div class="sub">v2.8.4 PRIVATE ACCESS</div>
+    <button class="guide-btn" onclick="openM()">◈ 檢視定義手冊 ◈</button>
     
-    <label>USD/TWD 匯率設定</label>
+    <label>CURRENCY FX (USD/TWD)</label>
     <input type="number" id="fx" value="32.5" step="0.1" oninput="calc()">
     
-    <div class="section-title" style="color:#00f3ff">◈ 資產清單 (現金/現貨/基金)</div>
+    <div class="section-title">◈ ASSET LIST (SPOT / FUND)</div>
     <div id="spotList" style="margin:10px 0"></div>
     <select id="s_type">
         <option value="1">現金 (LV1)</option>
@@ -64,65 +66,65 @@
         <option value="5">BTC (LV5)</option>
         <option value="5.5">ETH (LV5)</option>
         <option value="5.51">SOL (LV5)</option>
-        <option value="6.5">小幣 (LV5)</option>
+        <option value="6.5">ALT (LV5)</option>
     </select>
     <div class="curr-box">
-        <input type="number" id="s_v" placeholder="金額">
-        <select id="s_curr" style="width:80px">
+        <input type="number" id="s_v" placeholder="AMOUNT">
+        <select id="s_curr" style="width:85px">
             <option value="TWD">TWD</option>
             <option value="USD">USD</option>
         </select>
     </div>
-    <button class="btn-add" onclick="addS()">＋ 加入資產</button>
+    <button class="btn-add" onclick="addS()">＋ ADD ASSET</button>
 
-    <div class="section-title" style="color:#ff3131">◈ 合約倉位清單</div>
+    <div class="section-title" style="color:#551a1a">◈ CONTRACT POSITIONS</div>
     <div id="cList" style="margin:10px 0"></div>
     <select id="c_t">
         <option value="5">BTC (LV5)</option>
         <option value="5.5">ETH/SOL (LV5)</option>
-        <option value="6.5">小幣 (LV5)</option>
+        <option value="6.5">ALT (LV5)</option>
     </select>
     <div class="curr-box">
-        <input type="number" id="c_m" placeholder="保證金">
-        <select id="c_curr" style="width:80px">
+        <input type="number" id="c_m" placeholder="MARGIN">
+        <select id="c_curr" style="width:85px">
             <option value="USD">USD</option>
             <option value="TWD">TWD</option>
         </select>
     </div>
-    <input type="number" id="c_l" placeholder="槓桿倍率">
-    <button class="btn-add" style="background:#ff3131; color:white;" onclick="addC()">＋ 加入合約倉位</button>
+    <input type="number" id="c_l" placeholder="LEVERAGE">
+    <button class="btn-add" style="background:#551a1a; color:#ff3131; border:1px solid #ff3131;" onclick="addC()">＋ OPEN POSITION</button>
 
     <div class="res">
         <div id="score">0.00</div>
         <div id="status">READY</div>
     </div>
+
+    <div class="footer">
+        <div>© 2026 WINDSOR SHIELD ANALYTICS</div>
+        <div>PRIVATE STRATEGY EDITION</div>
+        <div style="color:#1a1a1a; margin-top:2px;">Independent proprietary tool.</div>
+    </div>
 </div>
 
 <script>
     let s=[], c_l=[];
-    const names={1:'現金',2:'大盤',3:'龍頭',4:'波段',5:'BTC',5.5:'ETH',5.51:'SOL',6.5:'小幣'};
-
+    const names={1:'現金',2:'大盤',3:'龍頭',4:'波段',5:'BTC',5.5:'ETH',5.51:'SOL',6.5:'ALT'};
     function openM(){ document.getElementById('modal').style.display='flex'; }
     function closeM(){ document.getElementById('modal').style.display='none'; }
-
     function addS(){
         const t=parseFloat(document.getElementById('s_type').value), v=parseFloat(document.getElementById('s_v').value), curr=document.getElementById('s_curr').value;
         if(v>0){ s.push({t,v,curr,id:Date.now()}); document.getElementById('s_v').value=''; r(); calc(); }
     }
-
     function addC(){
         const t=parseFloat(document.getElementById('c_t').value), m=parseFloat(document.getElementById('c_m').value), l=parseFloat(document.getElementById('c_l').value), curr=document.getElementById('c_curr').value;
         if(m>0&&l>=1){ c_l.push({t,m,l,curr,id:Date.now()}); document.getElementById('c_m').value=''; document.getElementById('c_l').value=''; r(); calc(); }
     }
-
     function delS(id){ s=s.filter(x=>x.id!==id); r(); calc(); }
     function delC(id){ c_l=c_l.filter(x=>x.id!==id); r(); calc(); }
-
     function r(){
-        document.getElementById('spotList').innerHTML=s.map(x=>`<div class="item"><span>${names[x.t]}|${x.v}${x.curr}</span><span class="del" onclick="delS(${x.id})">✕</span></div>`).join('');
-        document.getElementById('cList').innerHTML=c_l.map(x=>`<div class="item"><span>${x.t==5?'BTC':x.t==5.5?'E/S':'小幣'}|${x.m}${x.curr}|${x.l}x</span><span class="del" onclick="delC(${x.id})">✕</span></div>`).join('');
+        document.getElementById('spotList').innerHTML=s.map(x=>`<div class="item"><span>${names[x.t]}|${x.v}${x.curr}</span><span class="del" onclick="delS(${x.id})">×</span></div>`).join('');
+        document.getElementById('cList').innerHTML=c_l.map(x=>`<div class="item"><span>${x.t==5?'BTC':x.t==5.5?'E/S':'ALT'}|${x.m}${x.curr}|${x.l}x</span><span class="del" onclick="delC(${x.id})">×</span></div>`).join('');
     }
-
     function calc(){
         const fx=parseFloat(document.getElementById('fx').value)||32.5;
         let wSum=0, tV=0;
