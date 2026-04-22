@@ -89,7 +89,7 @@
             <option value="TWD">TWD</option>
         </select>
     </div>
-    <input type="number" id="c_l" placeholder="槓桿倍數">
+    <input type="number" id="c_l" placeholder="槓桿倍率">
     <button class="btn-add" style="background:#ff3131; color:white;" onclick="addC()">＋ 加入合約倉位</button>
 
     <div class="res">
@@ -100,7 +100,7 @@
 
 <script>
     let s=[], c_l=[];
-    const names={1:'現金',2:'大盤',3:'龍頭股',4:'波段股',5:'BTC',5.5:'ETH',5.51:'SOL',6.5:'小幣'};
+    const names={1:'現金',2:'大盤',3:'龍頭',4:'波段',5:'BTC',5.5:'ETH',5.51:'SOL',6.5:'小幣'};
 
     function openM(){ document.getElementById('modal').style.display='flex'; }
     function closeM(){ document.getElementById('modal').style.display='none'; }
